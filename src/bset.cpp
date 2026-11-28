@@ -34,7 +34,7 @@ int main(int argc, char* argv[]) {
             //                      program's settings
             // show current settings
             if (
-                check_words(argv[1], "--show-settings") or
+                check_words(argv[1], "--show-setting") or
                 check_words(argv[1], "-s", true)
             ) {
                 show_settings();
@@ -42,7 +42,7 @@ int main(int argc, char* argv[]) {
 
             if (
                 check_words(argv[1], "--current-limit") or
-                check_words(argv[1], "-L")
+                check_words(argv[1], "-l")
             ) {
                 show_current_limit();
             }
@@ -57,8 +57,8 @@ int main(int argc, char* argv[]) {
 
             // use default settings
             if (
-                check_words(argv[1], "--default-settings") or
-                check_words(argv[1], "-ds")
+                check_words(argv[1], "--default") or
+                check_words(argv[1], "-d")
             ) {
                 set_default_settings();
             }
@@ -73,8 +73,8 @@ int main(int argc, char* argv[]) {
 
             // show all presets avaiable
             if (
-                check_words(argv[1], "--show-presets") or
-                check_words(argv[1], "-sp")
+                check_words(argv[1], "--preset") or
+                check_words(argv[1], "-p")
             ) {
                 show_presets();
             }
@@ -105,7 +105,7 @@ int main(int argc, char* argv[]) {
 
             // create a new preset
             if (
-                check_words(argv[1], "--create_preset") or
+                check_words(argv[1], "--create-preset") or
                 check_words(argv[1], "-c")
             ) {
                 create_preset(argc, argv);
