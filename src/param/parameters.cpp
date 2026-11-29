@@ -99,7 +99,6 @@ void set_limit(int argc, char **argv) {
                 // if return is std::string::npos, it means not found
                 if (string(argv[index]).find("limit=") != std::string::npos) {
                     new_battery_limit = string(argv[index]).substr(string("limit=").size());
-                    cout << "new limit: " << new_battery_limit << endl;
                 }
                 old_battery_limit = first_line(threshold_file);
                 write_limit(new_battery_limit);
