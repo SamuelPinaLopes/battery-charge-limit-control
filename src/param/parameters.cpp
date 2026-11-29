@@ -224,7 +224,7 @@ void use_preset(int argc, char **argv) {
 
         write_limit(battery_limit);
 
-        cout << "used: " << oldpath.substr(presetpath.rfind("/")+1) << endl
+        cout << "used: " << oldpath.substr(oldpath.rfind("/")+1) << endl
              << "currently in use: " << presetpath.substr(presetpath.rfind("/")+1) << endl;
     }
 }
