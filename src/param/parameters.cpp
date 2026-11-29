@@ -102,7 +102,7 @@ void set_limit(int argc, char **argv) {
                 }
                 old_battery_limit = first_line(threshold_file);
                 write_limit(new_battery_limit);
-                cout << "\n\nold battery limit: " << old_battery_limit << endl
+                cout << "\nold battery limit: " << old_battery_limit << endl
                      << "current battery limit: " << first_line(threshold_file) << endl;
                 break;
             }
