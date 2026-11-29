@@ -1,9 +1,11 @@
 *.log
 *.env
-.vscode*
+*.vscode
 tmp
-CMake*
-Make*
-cmake*
 note*
 scratch*
+CMakeFile*
+CMakeCache*
+cmake_install*
+Makefile*
+test*

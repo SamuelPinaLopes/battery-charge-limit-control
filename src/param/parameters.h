@@ -7,14 +7,15 @@
 #include <vector>
 
 void show_settings();
-void save_settings_preset();
-void set_default_settings();
-void set_limit();
+void save_settings_preset(int argc=0, char **argv=nullptr);
+void set_default_settings(char **argv=nullptr);
+void set_limit(int argc=0, char **argv=nullptr);
 void show_presets();
-void use_preset();
-void define_limit();
-void delete_preset();
-void create_preset();
-void rename_preset();
+void use_preset(int argc=0, char **argv=nullptr);
+void define_limit(int argc=0, char **argv=nullptr);
+void delete_preset(int argc=0, char **argv=nullptr);
+void create_preset(int argc=0, char **argv=nullptr);
+void rename_preset(int argc=0, char **argv=nullptr);
+void show_current_limit();
 
 #endif
