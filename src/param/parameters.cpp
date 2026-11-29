@@ -78,17 +78,30 @@ void set_default_settings() {
 
     load_file_in_array(&array, config_file);
 
+    cout << "+ value" << endl;
+    for (int index = 0; index < array.size(); index++) {
+        if (array[index].find("limit") != string::npos) {
+            array[index].erase(array[index].find("=")+1);
+            cout << "test:\n" << array[index] << "80" << endl;
+        } else if (array[index].find("setting") != string::npos) {
+            array[index].erase(array[index].find("=")+1);
+            cout << "test:\n" << array[index] << config_file.string() << endl;
+        }
+    }
+
     /* replace old value and path to new ones */
-    array[0] = array[0].substr( 0, array[0].length()-2 );
-    array[1] = array[1].substr(0, 8);
-    array[0].append("80");
-    array[1].append(config_file);
+    /*
+     array[0] = array[0].substr( 0, array[0].length()-2 );
+     array[1] = array[1].substr(0, 8);
+     array[0].append("80");
+     array[1].append(config_file);
+     */
 
     /* write each line inside array into file */
-    write_file(&array, config_file);
+    //write_file(&array, config_file);
 
     /* write default battery limit */
-    write_limit();
+    //write_limit();
 }
 
 void set_limit(int argc, char **argv) {
