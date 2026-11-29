@@ -14,8 +14,13 @@ default_config_file("/etc/BatterYLimiT/.default.conf"),
 threshold_file("/sys/class/power_supply/BAT0/charge_control_end_threshold");
 
 void show_settings() {
-    cout << "Current Settings:\n\n";
-    show_file(config_file);
+    string config;
+
+    cout << "Current Settings: " << endl;
+
+    config = find_line("setting", config_file).value();
+
+    show_file(config.substr(config.find("=")+1));
 }
 
 void save_settings_preset(int argc, char **argv) {
