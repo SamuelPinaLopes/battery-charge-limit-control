@@ -202,11 +202,11 @@ void use_preset(int argc, char **argv) {
         presetpath = presets_array[stoi(selected)-1];
 
         for (int index = 0; index < array.size(); index++) {
-            if (array[index].substr(0, 7) == "setting") {
-                oldpath = array[index].substr(0, 8);
+            if (array[index].find("setting") != string::npos) {
+                oldpath = array[index].substr(array[index].find("=")+1);
 
                 // remove old path
-                array[index] = array[index].substr(0, 8);
+                array[index] = array[index].erase(array[index].find("=")+1);
 
                 array[index].append(presetpath);
                 break;
@@ -217,11 +217,10 @@ void use_preset(int argc, char **argv) {
 
         battery_limit = first_line(presetpath);
 
-        /* apply new battery limit */
-        write_limit(battery_limit.substr( battery_limit.length()-2 ));
+        write_limit(battery_limit);
 
-        cout << "used: " << oldpath << endl
-             << "now in use: " << presetpath[stoi(selected)-1] << endl;
+        cout << "used: " << oldpath.substr(presetpath.rfind("/")+1) << endl
+             << "currently in use: " << presetpath.substr(presetpath.rfind("/")+1) << endl;
     }
 }
 
