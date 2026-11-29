@@ -350,20 +350,20 @@ void create_preset(int argc, char **argv) {
         }
 
     } else {
-        string name, limit;
+        string file, limit;
         filesystem::path path;
 
         // create a function to check user inputs AND through its execptions!
         cout << "preset name: ";
-        cin >> name;
+        cin >> file;
         cout << "battery limit: ";
         cin >> limit;
 
-        name = presets_folder.string() + name;
+        file = presets_folder.string() + file;
 
-        create_file(name);
+        create_file(file);
 
-        write_line(limit, name);
+        write_line(limit, file);
 
         cout << "\npreset list:" << endl;
         show_presets();
