@@ -1,5 +1,6 @@
 #include "util/utilities.h"
 #include "param/parameters.h"
+#include "param/param_util/util.h"
 #include <iostream>
 #include <string>
 #include <filesystem>
@@ -17,41 +18,24 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "--help") == true or
                 check_words(argv[1], "-h", true) == true
             ) {
-                // shows the help
-                // show settings;
-                // save current limit as new preset;
-                // use default settings and battery limit;
-                // set a battery limit for now;
-                // show all presets;
-                // select a preset to use;
-                // rename a preset;
-                // create a new preset;
-                // delete preset;
-                // write a new battery limit on file currently in use;
-                // show current battery limit;
+                print_help(argv[0]);
             }
 
             //                      program's settings
             // show current settings
-            if (
-                check_words(argv[1], "--show-setting") or
-                check_words(argv[1], "-s", true)
-            ) {
+            if (check_words(argv[1], "--show-setting")) {
                 show_settings();
             }
 
             if (
-                check_words(argv[1], "--current-limit") or
-                check_words(argv[1], "-l")
+                check_words(argv[1], "--status") or
+                check_words(argv[1], "-S")
             ) {
                 show_current_limit();
             }
 
             // save settings as preset on file
-            if (
-                check_words(argv[1], "--save-preset") or
-                check_words(argv[1], "-P")
-            ) {
+            if (check_words(argv[1], "--save")){
                 save_settings_preset(argc, argv);
             }
 
@@ -66,38 +50,35 @@ int main(int argc, char* argv[]) {
             // set a new charge limit on current time
             if  (
                 check_words(argv[1], "--set") or
-                check_words(argv[1], "-S")
+                check_words(argv[1], "-s")
             ) {
                 set_limit(argc, argv);
             }
 
             // show all presets avaiable
             if (
-                check_words(argv[1], "--preset") or
-                check_words(argv[1], "-p")
+                check_words(argv[1], "--list-preset") or
+                check_words(argv[1], "-l")
             ) {
                 show_presets();
             }
 
             // select a preset/setting file to use
-            if (
-                check_words(argv[1], "--select-preset") or
-                check_words(argv[1], "-se")
-            ) {
+            if (check_words(argv[1], "--select")) {
                 use_preset(argc, argv);
             }
 
             // define a battery charge limit for current settings
             if (
-                check_words(argv[1], "--new-limit") or
-                check_words(argv[1], "-n")
+                check_words(argv[1], "--change-limit") or
+                check_words(argv[1], "-C")
             ) {
                 define_limit(argc, argv);
             }
 
             // delete preset
             if (
-                check_words(argv[1], "--delete-preset") or
+                check_words(argv[1], "--delete") or
                 check_words(argv[1], "-d")
             ) {
                 delete_preset(argc, argv);
@@ -105,7 +86,7 @@ int main(int argc, char* argv[]) {
 
             // create a new preset
             if (
-                check_words(argv[1], "--create-preset") or
+                check_words(argv[1], "--create") or
                 check_words(argv[1], "-c")
             ) {
                 create_preset(argc, argv);
@@ -113,11 +94,14 @@ int main(int argc, char* argv[]) {
 
             // rename preset
             if (
-                check_words(argv[1], "--rename-preset") or
+                check_words(argv[1], "--rename") or
                 check_words(argv[1], "-r")
             ) {
                 rename_preset(argc, argv);
             }
+
+            cout<< "Error: Unknown option '" << argv[1] << "'\n"
+                << "Try '" << argv[0] << " --help' for more information.\n";
 
         } else {
             string charge_limit;
