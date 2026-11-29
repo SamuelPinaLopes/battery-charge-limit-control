@@ -133,10 +133,7 @@ void set_limit(int argc, char **argv) {
 void show_presets() {
     int count = 1;
     for (const auto entry : filesystem::directory_iterator(presets_folder)) {
-        cout << count
-            << " == "
-            << string( entry.path() ).substr( string(presets_folder).length() )
-            << endl;
+        cout << count << " == " << entry.path().string().erase(0, entry.path().string().rfind("/")+1) << endl;
         count++;
     }
 }
