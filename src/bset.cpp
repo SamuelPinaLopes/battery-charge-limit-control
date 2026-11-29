@@ -19,12 +19,14 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-h", true) == true
             ) {
                 print_help(argv[0]);
+                return 0;
             }
 
             //                      program's settings
             // show current settings
             if (check_words(argv[1], "--show-setting")) {
                 show_settings();
+                return 0;
             }
 
             if (
@@ -32,11 +34,13 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-S")
             ) {
                 show_current_limit();
+                return 0;
             }
 
             // save settings as preset on file
             if (check_words(argv[1], "--save")){
                 save_settings_preset(argc, argv);
+                return 0;
             }
 
             // use default settings
@@ -45,6 +49,7 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-d")
             ) {
                 set_default_settings();
+                return 0;
             }
 
             // set a new charge limit on current time
@@ -53,6 +58,7 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-s")
             ) {
                 set_limit(argc, argv);
+                return 0;
             }
 
             // show all presets avaiable
@@ -61,11 +67,13 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-l")
             ) {
                 show_presets();
+                return 0;
             }
 
             // select a preset/setting file to use
             if (check_words(argv[1], "--select")) {
                 use_preset(argc, argv);
+                return 0;
             }
 
             // define a battery charge limit for current settings
@@ -74,6 +82,7 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-C")
             ) {
                 define_limit(argc, argv);
+                return 0;
             }
 
             // delete preset
@@ -82,6 +91,7 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-d")
             ) {
                 delete_preset(argc, argv);
+                return 0;
             }
 
             // create a new preset
@@ -90,6 +100,7 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-c")
             ) {
                 create_preset(argc, argv);
+                return 0;
             }
 
             // rename preset
@@ -98,11 +109,12 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "-r")
             ) {
                 rename_preset(argc, argv);
+                return 0;
             }
 
             cout<< "Error: Unknown option '" << argv[1] << "'\n"
                 << "Try '" << argv[0] << " --help' for more information.\n";
-
+            return 0;
         } else {
             string charge_limit;
             std::optional <string> settings_path;
