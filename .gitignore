@@ -2,3 +2,8 @@
 *.env
 .vscode*
 tmp
+CMake*
+Make*
+cmake*
+note*
+scratch*
