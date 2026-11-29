@@ -8,7 +8,7 @@
 
 void show_settings();
 void save_settings_preset(int argc=0, char **argv=nullptr);
-void set_default_settings();
+void set_default_settings(char **argv=nullptr);
 void set_limit(int argc=0, char **argv=nullptr);
 void show_presets();
 void use_preset(int argc=0, char **argv=nullptr);

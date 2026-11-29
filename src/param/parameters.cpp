@@ -14,8 +14,13 @@ default_config_file("/etc/BatterYLimiT/.default.conf"),
 threshold_file("/sys/class/power_supply/BAT0/charge_control_end_threshold");
 
 void show_settings() {
-    cout << "Current Settings:\n\n";
-    show_file(config_file);
+    string config;
+
+    cout << "Current Settings: " << endl;
+
+    config = find_line("setting", config_file).value();
+
+    show_file(config.substr(config.find("=")+1));
 }
 
 void save_settings_preset(int argc, char **argv) {
@@ -73,22 +78,31 @@ void save_settings_preset(int argc, char **argv) {
     }
 }
 
-void set_default_settings() {
+void set_default_settings(char **argv) {
     vector <string> array;
 
     load_file_in_array(&array, config_file);
 
-    /* replace old value and path to new ones */
-    array[0] = array[0].substr( 0, array[0].length()-2 );
-    array[1] = array[1].substr(0, 8);
-    array[0].append("80");
-    array[1].append(config_file);
+    /* replace old value and path from file to new ones */
+    for (int index = 0; index < array.size(); index++) {
+        if (array[index].find("limit") != string::npos) {
+            array[index].erase(array[index].find("=")+1);
+            array[index].append("80");
+
+        } else if (array[index].find("setting") != string::npos) {
+            array[index].erase(array[index].find("=")+1);
+            array[index].append(config_file.string());
+        }
+    }
 
     /* write each line inside array into file */
     write_file(&array, config_file);
 
-    /* write default battery limit */
+    // default value is 80
     write_limit();
+
+    cout << argv[0] << " settings restored!" << endl << endl;
+    show_settings();
 }
 
 void set_limit(int argc, char **argv) {
@@ -114,10 +128,9 @@ void set_limit(int argc, char **argv) {
 
         old_battery_limit = first_line(threshold_file);
 
-        /* apply new battery limit */
         write_limit(new_battery_limit);
 
-        cout << "\n\nold battery limit: " << old_battery_limit << endl
+        cout << "\nold battery limit: " << old_battery_limit << endl
              << "current battery limit: " << first_line(threshold_file) << endl;
     }
 }
@@ -125,10 +138,7 @@ void set_limit(int argc, char **argv) {
 void show_presets() {
     int count = 1;
     for (const auto entry : filesystem::directory_iterator(presets_folder)) {
-        cout << count
-            << " == "
-            << string( entry.path() ).substr( string(presets_folder).length() )
-            << endl;
+        cout << count << " == " << entry.path().string().erase(0, entry.path().string().rfind("/")+1) << endl;
         count++;
     }
 }
@@ -197,11 +207,11 @@ void use_preset(int argc, char **argv) {
         presetpath = presets_array[stoi(selected)-1];
 
         for (int index = 0; index < array.size(); index++) {
-            if (array[index].substr(0, 7) == "setting") {
-                oldpath = array[index].substr(0, 8);
+            if (array[index].find("setting") != string::npos) {
+                oldpath = array[index].substr(array[index].find("=")+1);
 
                 // remove old path
-                array[index] = array[index].substr(0, 8);
+                array[index] = array[index].erase(array[index].find("=")+1);
 
                 array[index].append(presetpath);
                 break;
@@ -212,11 +222,10 @@ void use_preset(int argc, char **argv) {
 
         battery_limit = first_line(presetpath);
 
-        /* apply new battery limit */
-        write_limit(battery_limit.substr( battery_limit.length()-2 ));
+        write_limit(battery_limit);
 
-        cout << "used: " << oldpath << endl
-             << "now in use: " << presetpath[stoi(selected)-1] << endl;
+        cout << "used: " << oldpath.substr(oldpath.rfind("/")+1) << endl
+             << "currently in use: " << presetpath.substr(presetpath.rfind("/")+1) << endl;
     }
 }
 
@@ -251,31 +260,34 @@ void define_limit(int argc, char **argv) {
 
         show_file(config_file);
     } else {
-        string newlimit, oldlimit;
-        vector <string> array;
+        string newlimit, oldlimit, in_use;
 
         // create a function to check user inputs AND through its execptions!
+        in_use = find_line("setting", config_file).value();
+
+        cout << "currently in "
+            << in_use.substr(in_use.rfind("/")+1)
+            << " => "
+            << first_line(in_use.substr(in_use.find("=")+1))
+            << "%"
+            << endl;
+
         cout << "insert new battery limit: ";
         cin >> newlimit;
 
-        oldlimit = first_line(config_file);
+        oldlimit = first_line(in_use.substr(in_use.find("=")+1));
 
-        load_file_in_array(&array, config_file);
-
-        /* remove old battery limit */
-        array[0] = array[0].substr(0, array[0].length()-2);
-        array[0].append(newlimit);
-
-        /* write array back to file */
-        write_file(&array, config_file);
+        write_line(newlimit, in_use.substr(in_use.find("=")+1));
 
         /* show the full file */
         cout << "--------------------------------------"
-        << "\nold limit: " << oldlimit
-        << "\nnew limit: " << newlimit
-        << "\n\nfull settings:" << endl;
-
-        show_file(config_file);
+        << "\nold limit: " << oldlimit << "%"
+        << "\nnew limit: " << newlimit << "%"
+        << "\n\n"
+        << in_use.substr(in_use.rfind("/")+1)
+        << " new battery limit value: "
+        << first_line(in_use.substr(in_use.find("=")+1)) << "%"
+        << endl;
     }
 }
 
@@ -301,23 +313,15 @@ void delete_preset(int argc, char **argv) {
 
         get_file_in_folder(&presets, presets_folder);
 
-        for (int index = 0; index < presets.size(); index++) {
-            cout << index + 1
-                << " == "
-                << presets[index]
-                << endl;
-        }
+        show_presets();
 
         // create a function to check user inputs AND through its execptions!
         cout << "which file: ";
         cin >> file;
 
-        if ( remove(presets[file-1].c_str()) ) {
-            cout << "file removed:"
-                << "\n"
-                << presets[file]
-                << endl;
-        }
+        filesystem::remove(presets[file-1]);
+
+        cout << "file removed:" << "\n" << presets[file-1] << endl;
     }
 }
 
@@ -351,20 +355,20 @@ void create_preset(int argc, char **argv) {
         }
 
     } else {
-        string name, limit;
+        string file, limit;
         filesystem::path path;
 
         // create a function to check user inputs AND through its execptions!
         cout << "preset name: ";
-        cin >> name;
+        cin >> file;
         cout << "battery limit: ";
         cin >> limit;
 
-        name = presets_folder.string() + name;
+        file = presets_folder.string() + file;
 
-        create_file(name);
+        create_file(file);
 
-        write_line(limit, name);
+        write_line(limit, file);
 
         cout << "\npreset list:" << endl;
         show_presets();
