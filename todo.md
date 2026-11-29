@@ -23,5 +23,5 @@
 
 ## improvement
     - error handler; done
-    - format (to format parameter help msg);
-    - new input method (check and validates user inputs);
+    - format help message; done
+    - new input method; done
