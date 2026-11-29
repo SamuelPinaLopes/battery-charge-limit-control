@@ -29,7 +29,7 @@ void print_help(const std::string &program) {
         << "     --show-setting                         Show configuration file in current use" << std::endl
         << "     --save < name= >                       Save current battery limit as a preset" << std::endl
         << "     --select < name= >                     Select a preset to use\n    Note that the battery limit on it will be immediately applied!" << std::endl
-        << " -d, --default                              Use default battery limit and settings" << std::endl
+        << " -D, --default                              Use default battery limit and settings" << std::endl
         << " -l, --list-preset                          Shows all available presets to use" << std::endl
         << " -r, --rename < oldname= > < newname= >     Rename a preset" << std::endl
         << " -c, --create < name= > < limit= >          Create a new preset" << std::endl

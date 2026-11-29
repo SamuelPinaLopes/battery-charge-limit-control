@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
             // use default settings
             if (
                 check_words(argv[1], "--default") or
-                check_words(argv[1], "-d")
+                check_words(argv[1], "-D")
             ) {
                 set_default_settings(argv);
                 return 0;
