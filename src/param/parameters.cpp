@@ -255,31 +255,34 @@ void define_limit(int argc, char **argv) {
 
         show_file(config_file);
     } else {
-        string newlimit, oldlimit;
-        vector <string> array;
+        string newlimit, oldlimit, in_use;
 
         // create a function to check user inputs AND through its execptions!
+        in_use = find_line("setting", config_file).value();
+
+        cout << "currently in "
+            << in_use.substr(in_use.rfind("/")+1)
+            << " => "
+            << first_line(in_use.substr(in_use.find("=")+1))
+            << "%"
+            << endl;
+
         cout << "insert new battery limit: ";
         cin >> newlimit;
 
-        oldlimit = first_line(config_file);
+        oldlimit = first_line(in_use.substr(in_use.find("=")+1));
 
-        load_file_in_array(&array, config_file);
-
-        /* remove old battery limit */
-        array[0] = array[0].substr(0, array[0].length()-2);
-        array[0].append(newlimit);
-
-        /* write array back to file */
-        write_file(&array, config_file);
+        write_line(newlimit, in_use.substr(in_use.find("=")+1));
 
         /* show the full file */
         cout << "--------------------------------------"
-        << "\nold limit: " << oldlimit
-        << "\nnew limit: " << newlimit
-        << "\n\nfull settings:" << endl;
-
-        show_file(config_file);
+        << "\nold limit: " << oldlimit << "%"
+        << "\nnew limit: " << newlimit << "%"
+        << "\n\n"
+        << in_use.substr(in_use.rfind("/")+1)
+        << " new battery limit value: "
+        << first_line(in_use.substr(in_use.find("=")+1)) << "%"
+        << endl;
     }
 }
 
