@@ -8,7 +8,6 @@
 
 using namespace std;
 
-
 int main(int argc, char* argv[]) {
     try {
         filesystem::path config_file("/etc/BatterYLimiT/config.conf");
