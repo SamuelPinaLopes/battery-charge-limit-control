@@ -1,5 +1,6 @@
 #include "util/utilities.h"
 #include "param/parameters.h"
+#include "param/param_util/util.h"
 #include <iostream>
 #include <string>
 #include <filesystem>
@@ -7,54 +8,47 @@
 
 using namespace std;
 
-filesystem::path config_file("/etc/BatterYLimiT/config.conf"),
-runtime_file("/etc/BatterYLimiT/.runtime.conf");
-
 int main(int argc, char* argv[]) {
     try {
+        filesystem::path config_file("/etc/BatterYLimiT/config.conf");
         if (argc > 1) {
             //                        general help
             if ( // if you put one parameters name, you'll have to put for all
                 check_words(argv[1], "--help") == true or
                 check_words(argv[1], "-h", true) == true
             ) {
-                // shows the help
-                cout<< "----battery charge limit general help----"
-                    << "\n\n --help  prints this message\n -h"
-                    << "\n\n\nchange settings"
-                    << "\n\n --show-settings  show program settings\n -ss"
-                    << "\n\n --create-preset  creates a new preset from current battery charge limit settings in use.\n -cp"
-                    << "\n\n --default-settings  factory reset program's settings.\n -ds"
-                    << "\n\n --set  change current battery charge limit. (its value will be reset after reboot or caming from hibernation.\n -s"
-                    << "\n\n --show-presets  shows all battery charge limit presets avaiable to use.\n -sp"
-                    << "\n\n --select-preset  select one battery charge limit preset to use.\n -se"
-                    << "\n\n --new-limit  change current settings battery charge limit value.\n -n"
-                    << endl;
+                print_help(argv[0]);
+                return 0;
             }
 
             //                      program's settings
             // show current settings
-            if (
-                check_words(argv[1], "--show-settings") or
-                check_words(argv[1], "-ss", true)
-            ) {
+            if (check_words(argv[1], "--show-setting")) {
                 show_settings();
+                return 0;
+            }
+
+            if (
+                check_words(argv[1], "--status") or
+                check_words(argv[1], "-S")
+            ) {
+                show_current_limit();
+                return 0;
             }
 
             // save settings as preset on file
-            if (
-                check_words(argv[1], "--save-preset") or
-                check_words(argv[1], "-sp")
-            ) {
-                save_settings_preset();
+            if (check_words(argv[1], "--save")){
+                save_settings_preset(argc, argv);
+                return 0;
             }
 
             // use default settings
             if (
-                check_words(argv[1], "--default-settings") or
-                check_words(argv[1], "-ds")
+                check_words(argv[1], "--default") or
+                check_words(argv[1], "-d")
             ) {
                 set_default_settings();
+                return 0;
             }
 
             // set a new charge limit on current time
@@ -62,79 +56,80 @@ int main(int argc, char* argv[]) {
                 check_words(argv[1], "--set") or
                 check_words(argv[1], "-s")
             ) {
-                set_limit();
+                set_limit(argc, argv);
+                return 0;
             }
 
             // show all presets avaiable
             if (
-                check_words(argv[1], "--show-presets") or
-                check_words(argv[1], "-sp")
+                check_words(argv[1], "--list-preset") or
+                check_words(argv[1], "-l")
             ) {
                 show_presets();
+                return 0;
             }
 
             // select a preset/setting file to use
-            if (
-                check_words(argv[1], "--select-preset") or
-                check_words(argv[1], "-se")
-            ) {
-                use_preset();
+            if (check_words(argv[1], "--select")) {
+                use_preset(argc, argv);
+                return 0;
             }
 
             // define a battery charge limit for current settings
             if (
-                check_words(argv[1], "--new-limit") or
-                check_words(argv[1], "-n")
+                check_words(argv[1], "--change-limit") or
+                check_words(argv[1], "-C")
             ) {
-                define_limit();
+                define_limit(argc, argv);
+                return 0;
             }
 
             // delete preset
             if (
-                check_words(argv[1], "--delete-preset") or
+                check_words(argv[1], "--delete") or
                 check_words(argv[1], "-d")
             ) {
-                delete_preset();
+                delete_preset(argc, argv);
+                return 0;
             }
 
             // create a new preset
             if (
-                check_words(argv[1], "--create_preset") or
+                check_words(argv[1], "--create") or
                 check_words(argv[1], "-c")
             ) {
-                create_preset();
+                create_preset(argc, argv);
+                return 0;
             }
 
             // rename preset
             if (
-                check_words(argv[1], "--rename-preset") or
+                check_words(argv[1], "--rename") or
                 check_words(argv[1], "-r")
             ) {
-                rename_preset();
+                rename_preset(argc, argv);
+                return 0;
             }
 
+            cout<< "Error: Unknown option '" << argv[1] << "'\n"
+                << "Try '" << argv[0] << " --help' for more information.\n";
+            return 0;
         } else {
             string charge_limit;
             std::optional <string> settings_path;
 
+            // get line with settings on it
             settings_path = find_line("setting", config_file);
 
             // extract path to setting
             if (settings_path != nullopt) {
-                *settings_path = settings_path->substr(8);
+                *settings_path = settings_path->substr(settings_path->find("=")+1);
             }
 
-            // open setting and return first line
-            charge_limit = first_line(settings_path.value_or(config_file));
-
-            write_line(
-                charge_limit.substr( charge_limit.length()-2 ),
-                runtime_file
-            );
+            charge_limit = first_line(*settings_path);
 
             // apply changes
-            write_limit();
-
+            write_limit(charge_limit);
         }
     }
     catch (const runtime_error &error) {

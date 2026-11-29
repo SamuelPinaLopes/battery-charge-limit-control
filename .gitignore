@@ -3,8 +3,8 @@
 *.vscode
 tmp
 note*
-scratchpad*
-CMakeFil*
-CMakeCach*
-Makefil*
-cmake_install.cmake
+scratch*
+CMakeFile*
+CMakeCache*
+cmake_install*
+Makefile*
