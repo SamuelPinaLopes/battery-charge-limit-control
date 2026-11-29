@@ -308,23 +308,15 @@ void delete_preset(int argc, char **argv) {
 
         get_file_in_folder(&presets, presets_folder);
 
-        for (int index = 0; index < presets.size(); index++) {
-            cout << index + 1
-                << " == "
-                << presets[index]
-                << endl;
-        }
+        show_presets();
 
         // create a function to check user inputs AND through its execptions!
         cout << "which file: ";
         cin >> file;
 
-        if ( remove(presets[file-1].c_str()) ) {
-            cout << "file removed:"
-                << "\n"
-                << presets[file]
-                << endl;
-        }
+        filesystem::remove(presets[file-1]);
+
+        cout << "file removed:" << "\n" << presets[file-1] << endl;
     }
 }
 
