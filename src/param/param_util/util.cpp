@@ -24,11 +24,11 @@ void print_help(const std::string &program) {
         << "Manage battery chage limit and battery presets." << std::endl << std::endl
         << "Settings:" << std::endl
         << " -h, --help                                 Show this help message and exit" << std::endl
-        << " -s, --set < limit= >                       Set a battery charge limit for current use\nNote that running just `sudo bat`, reapplies the config limit!" << std::endl
+        << " -s, --set < limit= >                       Set a battery charge limit for current use\n    Note that running just `sudo bat`, reapplies the config limit!" << std::endl
         << " -S, --status                               Show current battery limit in use" << std::endl
         << "     --show-setting                         Show configuration file in current use" << std::endl
         << "     --save < name= >                       Save current battery limit as a preset" << std::endl
-        << "     --select < name= >                     Select a preset to use\nNote that the battery limit on it will be immediately applied!" << std::endl
+        << "     --select < name= >                     Select a preset to use\n    Note that the battery limit on it will be immediately applied!" << std::endl
         << " -d, --default                              Use default battery limit and settings" << std::endl
         << " -l, --list-preset                          Shows all available presets to use" << std::endl
         << " -r, --rename < oldname= > < newname= >     Rename a preset" << std::endl
