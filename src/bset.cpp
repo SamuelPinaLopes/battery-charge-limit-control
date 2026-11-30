@@ -123,12 +123,16 @@ int main(int argc, char* argv[]) {
 
             // extract path to setting
             if (settings_path != nullopt) {
-                *settings_path = settings_path->substr(settings_path->find("=")+1);
+                settings_path.value() = settings_path->substr(settings_path->find("=")+1);
             }
 
-            charge_limit = first_line(*settings_path);
+            if (find_line("=", *settings_path)) { // means your use default config
+                settings_path = find_line("limit", settings_path.value());
+                charge_limit = settings_path->substr(settings_path->find("=")+1);
+            } else { // means your using a preset
+                charge_limit = first_line(*settings_path);
+            }
 
-            // apply changes
             write_limit(charge_limit);
         }
     }
